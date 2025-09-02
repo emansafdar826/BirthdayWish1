@@ -1,0 +1,372 @@
+*{
+    margin: 0;
+    padding: 0;
+}
+body,html{
+    height: 100%;
+    margin: 0;
+    background-color: #02020a;
+    overflow-y: auto;
+}
+canvas{
+    display: block;
+}
+.ui{
+    position: fixed;
+    left: 10px;
+    top: 10px;
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 8px 10px;
+    border-radius: 8px;
+    font-size: 13px;
+    backdrop-filter: blur(10px);
+}
+#Happy {
+    position: relative;
+    left: 50%;
+    top: -450px; /* Always 0 for all screens */
+    color: yellow;
+    text-align: center;
+    margin-top: 0;
+    font-size: 90px; /* Increased from 60px to 90px */
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 8px #fff, 0 0 20px #02020a;
+    transform: translateX(-50%) scale(0.1);
+    opacity: 0;
+    transition: all 1s ease;
+    z-index: 20;
+    width: 100vw;
+    pointer-events: none;
+}
+#Happy.show{
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+.images {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 40px;
+    width: 100vw;
+    margin-top: 50px;
+    margin-left: 0;
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    z-index: 10;
+}
+.images > div {
+    flex: 0 0 30%;
+    width: 32vw;
+    max-width: 32vw;
+    margin-bottom: 40px;
+    box-sizing: border-box;
+}
+.img, .img1, .img2, .img3, .img4, .img5 {
+    border-radius: 5px;
+    height: 700px;
+    width: 400px;
+    background-color: #eee;
+    position: relative;
+    box-sizing: border-box;
+}
+ .img6{
+    border-radius: 5px;
+    height: 700px;
+    width: 400px;
+    background-color: #eee;
+    position: relative;
+    margin-bottom: 40px;
+    flex: 0 0 30%;
+    box-sizing: border-box;
+ }
+.party-row {
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    z-index: 15;
+}
+.party-img {
+    height: 200px;
+    width: auto;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+}
+.cake {
+    height: 800px;
+    width: 500px;
+    left: 50%;
+    top: 0;
+    position: relative;
+    transform: translateX(-50%);
+    display: block;
+    margin-bottom: 20px;
+    max-width: 90vw;
+    max-height: 40vh;
+    /* extra styling for cake if needed */
+}
+.balloon-container {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 12;
+}
+@keyframes balloonUp {
+    0% {
+        transform: translateX(0) scale(1);
+        opacity: 0.7;
+    }
+    60% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(-100vh) scale(1.1);
+        opacity: 1;
+    }
+}
+.balloon {
+    position: relative;
+    left: calc(var(--x, 50) * 1vw);
+    bottom: 0;
+    animation: balloonUp 5s linear infinite;
+    animation-delay: var(--delay, 0s);
+}
+.bomb {
+    /* extra styling for party bomb/confetti if needed */
+}
+.confetti-container {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100vw;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 30;
+}
+.confetti-piece {
+    position: absolute;
+    width: 12px;
+    height: 18px;
+    border-radius: 3px;
+    opacity: 0.85;
+    animation: confettiFall 1.8s cubic-bezier(.62,.04,.36,1.02) forwards;
+}
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+    }
+    80% {
+        opacity: 1;
+    }
+    100% {
+        transform: translateY(80vh) rotate(360deg);
+        opacity: 0.2;
+    }
+}
+.videos {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 40px;
+    margin-top: 40px;
+    margin-left: 0;
+    position: static;
+    left: auto;
+    bottom: auto;
+    transform: none;
+    z-index: 10;
+}
+.videos > div {
+    width: 400px;
+    max-width: 100%;
+}
+.vid {
+    border-radius: 5px;
+    height: 800px;
+    width: 400px;
+    background-color: #eee;
+    position: relative;
+    margin-bottom: 40px;
+    box-sizing: border-box;
+}
+.vid10{
+    left: 50px;
+    top: 30px;
+    position: relative;
+}
+.videos > div {
+    flex: 0 0 30%;
+    max-width: 400px;
+}
+h4{
+    position: relative;
+    left: 50%;
+    top: 500px; /* Moved up from 900px to 500px */
+    color: rgb(255, 205, 4);
+    text-align: center;
+    margin-top: 0;
+    font-size: 50px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-shadow: 2px 2px 8px #fff, 0 0 20px #02020a;
+    transform: translateX(-50%) scale(0.1);
+    opacity: 0;
+    transition: all 1s ease;
+    z-index: 20;
+    width: 100vw;
+    pointer-events: none;
+}
+h4.show{
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+}
+
+/* Responsive styles */
+@media (max-width: 900px) {
+  #Happy {
+    font-size: 2.2rem;
+    padding: 0.5em 0.2em;
+    top: 250px; /* Ensure always visible */
+  }
+  h4 {
+    font-size: 1.1rem;
+    padding: 0.5em 0.2em;
+    top: 250px; /* Move up for medium screens */
+  }
+  .party-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5em;
+  }
+  .balloon-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .party-img.balloon {
+    width: 40px;
+    height: 80px;
+    margin: 0 2px;
+  }
+  .cake {
+    height: 220px;
+    width: 220px;
+    max-width: 70vw;
+    max-height: 28vh;
+    left: 50%;
+    top: 0;
+    position: relative;
+    transform: translateX(-50%);
+    margin-bottom: 10px;
+  }
+  .videos, .images {
+    width: 100vw;
+    left: 0;
+    padding: 0.5em 0;
+    gap: 0.5em;
+  }
+  .vid, .img, .img1, .img2, .img3, .img4, .img5, .img6 {
+    min-width: 90px;
+    min-height: 400px;
+    max-width: 32vw;
+    max-height: 30vw;
+  }
+  .images > div {
+    flex: 0 0 30vw;
+    width: 48vw;
+    max-width: 48vw;
+    margin-bottom: 20px;
+  }
+  .img, .img1, .img2, .img3, .img4, .img5, .img6 {
+    height: 400%;
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  #Happy {
+    font-size: 2.3rem;
+    padding: 0.3em 0.1em;
+    top: -450px; /* Ensure always visible */
+  }
+  h4 {
+    font-size: 0.85rem;
+    padding: 0.3em 0.1em;
+    top: -10px; /* Move up for small screens */
+  }
+  .party-row {
+    flex-direction: column;
+    gap: 0.3em;
+  }
+  .balloon-container {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .party-img.balloon {
+    width: 28px;
+    height: 56px;
+    margin: 0 1px;
+  }
+  .cake {
+    height: 400px;
+    width: 200px;
+    max-width: 150vw;
+    max-height: 40vh;
+    left: 50%;
+    top: 0;
+    position: relative;
+    transform: translateX(-50%);
+    margin-bottom: 6px;
+  }
+  .videos {
+    width: 100vw;
+    padding: 0.3em 0;
+    gap: 0.3em;
+  }
+  .videos > div {
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0 auto;
+  }
+  .vid {
+    width: 100vw;
+    height: 520px;
+    min-width: 0;
+    min-height: 220px;
+    max-width: 100vw;
+    max-height: 520px;
+    margin-bottom: 0.5em;
+    box-sizing: border-box;
+  }
+  .images {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3em;
+  }
+  .images > div {
+    width: 100vw;
+    max-width: 100vw;
+    margin: 0 auto 0.5em auto;
+  }
+  .img, .img1, .img2, .img3, .img4, .img5, .img6 {
+    width: 100vw;
+    height: 400px;
+    min-width: 0;
+    min-height: 180px;
+    max-width: 100vw;
+    max-height: 400px;
+    box-sizing: border-box;
+  }
+}
